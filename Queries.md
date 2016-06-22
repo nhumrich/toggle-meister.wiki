@@ -31,6 +31,12 @@ Table('toggles', metadata,
  Column('state', String(5))
 )
 ```
+## Get all toggles for user
+```python
+query = db.toggles.select()\
+        .where(db.toggles.c.env == env)\
+        .where(db.toggles.c.feature.in_(list_of_features))
+```
 
 ## Get ALL toggles with state
 ```sql
