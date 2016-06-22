@@ -1,0 +1,43 @@
+Writing your own slave service to front the meister? Here are some queries to get you started. We use postgres
+ if that matters at all.
+
+
+# Environments
+## Table
+```
+Table('environments', metadata,
+  Column('name', type_=String(40)),
+)
+```
+
+
+# Features
+##Table
+```
+Table('features', metadata,
+  Column('name', type_=String(50), unique=True),
+  Column('prefix', type_=String(10)),
+)
+```
+
+
+# Toggles
+## Table
+Table('toggles', metadata,
+ Column('feature', String(50)),
+ Column('env', String(40)),
+ Column('state', String(5))
+)
+```
+
+## Get ALL toggles with state
+```SELECT
+  environments.name as env,
+  features.name as feature,
+  CASE WHEN toggles.state IS NULL THEN 'OFF'
+    ELSE toggles.state
+    END as state
+FROM environments
+CROSS JOIN features
+LEFT OUTER JOIN toggles ON feature = features.name AND env = environments.name;
+```
