@@ -24,7 +24,7 @@ Table('features', metadata,
 # Toggles
 ## Table
 
-```
+```python
 Table('toggles', metadata,
  Column('feature', String(50)),
  Column('env', String(40)),
@@ -33,7 +33,8 @@ Table('toggles', metadata,
 ```
 
 ## Get ALL toggles with state
-```SELECT
+```sql
+ SELECT
   environments.name as env,
   features.name as feature,
   CASE WHEN toggles.state IS NULL THEN 'OFF'
