@@ -4,7 +4,7 @@ Writing your own slave service to front the meister? Here are some queries to ge
 
 # Environments
 ## Table
-```
+```python
 Table('environments', metadata,
   Column('name', type_=String(40)),
 )
@@ -13,7 +13,7 @@ Table('environments', metadata,
 
 # Features
 ##Table
-```
+```python
 Table('features', metadata,
   Column('name', type_=String(50), unique=True),
   Column('prefix', type_=String(10)),
