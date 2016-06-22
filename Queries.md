@@ -23,6 +23,8 @@ Table('features', metadata,
 
 # Toggles
 ## Table
+
+```
 Table('toggles', metadata,
  Column('feature', String(50)),
  Column('env', String(40)),
