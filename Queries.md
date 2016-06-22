@@ -1,6 +1,6 @@
 Writing your own slave service to front the meister? Here are some queries to get you started. We use postgres
  if that matters at all.
-
+Everything not currently listed/shown is very basic crud.
 
 # Environments
 ## Table
