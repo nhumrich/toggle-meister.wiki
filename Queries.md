@@ -31,7 +31,7 @@ Table('toggles', metadata,
  Column('state', String(5))
 )
 ```
-## Get all toggles for user
+## Get all toggles for env
 ```python
 query = db.toggles.select()\
         .where(db.toggles.c.env == env)\
